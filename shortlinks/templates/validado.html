@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Link Encurtado</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      background:linear-gradient(135deg, #0f172a, #1e293b);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:700px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+      border-radius:24px;
+      padding:40px;
+      text-align:center;
+      box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .success{
+      width:80px;
+      height:80px;
+      margin:0 auto 25px;
+      border-radius:50%;
+      background:#22c55e;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:2rem;
+      font-weight:bold;
+    }
+
+    h1{
+      font-size:2.5rem;
+      margin-bottom:15px;
+    }
+
+    .description{
+      color:#cbd5e1;
+      margin-bottom:35px;
+      font-size:1.05rem;
+    }
+
+    .link-box{
+      display:flex;
+      gap:10px;
+      background:white;
+      padding:10px;
+      border-radius:14px;
+      margin-bottom:30px;
+    }
+
+    .link-box input{
+      flex:1;
+      border:none;
+      outline:none;
+      padding:16px;
+      font-size:1rem;
+      border-radius:10px;
+      color:#0f172a;
+      background:#f8fafc;
+    }
+
+    .link-box button{
+      border:none;
+      background:#2563eb;
+      color:white;
+      padding:16px 22px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.2s;
+      font-size:1rem;
+    }
+
+    .link-box button:hover{
+      background:#1d4ed8;
+    }
+
+    .stats{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:20px;
+      min-width:180px;
+    }
+
+    .card h2{
+      font-size:2rem;
+      margin-bottom:8px;
+      color:#38bdf8;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      font-size:0.95rem;
+    }
+
+    .original-url{
+      margin-top:30px;
+      text-align:left;
+    }
+
+    .original-url span{
+      color:#94a3b8;
+      font-size:0.9rem;
+    }
+
+    .original-url p{
+      margin-top:8px;
+      word-break:break-all;
+      color:#e2e8f0;
+      line-height:1.5;
+    }
+
+    @media(max-width:600px){
+
+      h1{
+        font-size:2rem;
+      }
+
+      .container{
+        padding:30px 20px;
+      }
+
+      .link-box{
+        flex-direction:column;
+      }
+
+      .link-box button{
+        width:100%;
+      }
+
+      .card{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="success">
+      ✓
+    </div>
+
+    <h1>URL Encurtada</h1>
+
+    <p class="description">
+      Seu link foi gerado com sucesso.
+    </p>
+
+    <div class="link-box">
+
+      <input
+        type="text"
+        value="{{ host }}"
+        readonly
+        id="shortUrl"
+      />
+
+      <button onclick="copiarLink()">
+        Copiar
+      </button>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="card">
+        <h2>{{ res.cliques }}</h2>
+        <p>Cliques no link</p>
+      </div>
+
+      <div class="card">
+        <h2>{{ res.criado }}</h2>
+        <p>Data de criação</p>
+      </div>
+
+    </div>
+
+    <div class="original-url">
+      <span>URL original</span>
+
+      <p>
+        {{ res.url_original }}
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    function copiarLink() {
+      const input = document.getElementById("shortUrl");
+
+      input.select();
+      input.setSelectionRange(0, 99999);
+
+      navigator.clipboard.writeText(input.value);
+
+      alert("Link copiado!");
+    }
+  </script>
+
+</body>
+</html>
